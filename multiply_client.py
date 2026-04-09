@@ -22,9 +22,7 @@ class MultiplyConfig:
 _CONFIG = MultiplyConfig(
     base_url="https://dev.letsmultiply.co",
     bearer_token=(
-        "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9"
-        ".eyJzdWIiOiI5OTk5MTEyNDIyIiwiY3JlZGVudGlhbHMiOiJNVEl6TkE9PSIsImNoYW5uZWwiOiJDT05UUkFDVE9SX0FQUCIsInVzZXJSb2xlIjoiQ09OVFJBQ1RPUiIsImV4cCI6MTc4MjkzMDYwMCwidXNlcklkIjo0NTksImFwcFVzZXJMb2dpbklkIjo0MjR9"
-        ".eEDvd10DWAYNPqm3EvHK-r5CLPadUYjjlhfK_BE3V2E"
+        "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI5OTk5MTEyNDIyIiwiY3JlZGVudGlhbHMiOiJNVEl6TkE9PSIsImNoYW5uZWwiOiJDT05UUkFDVE9SX0FQUCIsInVzZXJSb2xlIjoiQ09OVFJBQ1RPUiIsImV4cCI6MTc4MzUzNTQwMCwidXNlcklkIjo0NTksImFwcFVzZXJMb2dpbklkIjo0MjR9.ESz9hz_uT05nTD_K1jrJp25UxIjO_fpXvC1SXeiwky0"
     ),
     org_id=1340,
     user_id=459,
@@ -58,7 +56,7 @@ def search_estimator_user_view(
     page_size: int = 10,
     offset: int = 0,
 ) -> dict[str, Any]:
-    """POST to Multiply estimator user-view (client search in estimator context)."""
+    """POST to Multiply app estimator/quotation user-view (client search in estimator context)."""
     config = _CONFIG
     resolved_org = config.org_id
     resolved_user = config.user_id
@@ -81,5 +79,23 @@ def search_estimator_user_view(
             json=payload,
             headers=_headers(config, resolved_org, resolved_user),
         )
+        response.raise_for_status()
+        return response.json()
+
+
+def fetch_estimate_details(estimate_id: int) -> dict[str, Any]:
+    """GET Multiply app estimate/quotation details by id (same ids as in estimator user-view search results)."""
+    config = _CONFIG
+    resolved_org = config.org_id
+    resolved_user = config.user_id
+
+    url = f"{config.base_url}/v2/api/estimate/fetch/{estimate_id}"
+    headers = {
+        **_headers(config, resolved_org, resolved_user),
+        "x-estimator-version": "V4",
+    }
+
+    with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
+        response = client.get(url, headers=headers)
         response.raise_for_status()
         return response.json()

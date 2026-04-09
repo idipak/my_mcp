@@ -10,23 +10,22 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 from clevertap_client import get_realtime_active_users_now, get_user_profile_by_identity
-from multiply_client import search_estimator_user_view
+from multiply_client import fetch_estimate_details, search_estimator_user_view
 
 # Create an MCP server
 mcp = FastMCP("Demo", json_response=True)
 
 
-# Add an addition tool
-@mcp.tool()
-def add(a: int, b: int) -> int:
-    """Add two numbers"""
-    return a + b
-
-
 @mcp.tool()
 def search_multiply_client_quotations(search_term: str) -> dict[str, Any]:
-    """Search Multiply estimator user view by client name."""
+    """Search user on Multiply app estimator/quotation user-view."""
     return search_estimator_user_view(search_term)
+
+
+@mcp.tool()
+def get_multiply_estimate_details(estimate_id: int) -> dict[str, Any]:
+    """Fetch full Multiply estimate details for an estimate id from search_multiply_client_quotations / estimator user-view."""
+    return fetch_estimate_details(estimate_id)
 
 
 @mcp.tool()
