@@ -9,6 +9,7 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
+from clevertap_client import get_realtime_active_users_now
 from multiply_client import search_estimator_user_view
 
 # Create an MCP server
@@ -26,6 +27,12 @@ def add(a: int, b: int) -> int:
 def search_multiply_client_quotations(search_term: str) -> dict[str, Any]:
     """Search Multiply estimator user view by client name."""
     return search_estimator_user_view(search_term)
+
+
+@mcp.tool()
+def clevertap_realtime_active_users() -> dict[str, Any]:
+    """CleverTap real-time active user counts for the past five minutes."""
+    return get_realtime_active_users_now()
 
 
 # Add a dynamic greeting resource
