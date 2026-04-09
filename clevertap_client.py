@@ -1,4 +1,4 @@
-"""HTTP client for CleverTap real-time active users (now.json)."""
+"""HTTP client for CleverTap real-time users (now.json) and user profiles (profile.json)."""
 
 from __future__ import annotations
 
@@ -40,5 +40,20 @@ def get_realtime_active_users_now() -> dict[str, Any]:
 
     with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
         response = client.post(url, json=payload, headers=_headers(config))
+        response.raise_for_status()
+        return response.json()
+
+
+def get_user_profile_by_identity(identity: str) -> dict[str, Any]:
+    """GET CleverTap profile.json for a user by identity (profileData and events)."""
+    config = _CONFIG
+    url = f"{config.base_url.rstrip('/')}/1/profile.json"
+
+    with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
+        response = client.get(
+            url,
+            params={"identity": str(identity)},
+            headers=_headers(config),
+        )
         response.raise_for_status()
         return response.json()

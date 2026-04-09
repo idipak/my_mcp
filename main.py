@@ -9,7 +9,7 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
-from clevertap_client import get_realtime_active_users_now
+from clevertap_client import get_realtime_active_users_now, get_user_profile_by_identity
 from multiply_client import search_estimator_user_view
 
 # Create an MCP server
@@ -33,6 +33,16 @@ def search_multiply_client_quotations(search_term: str) -> dict[str, Any]:
 def clevertap_realtime_active_users() -> dict[str, Any]:
     """CleverTap real-time active user counts for the past five minutes."""
     return get_realtime_active_users_now()
+
+
+@mcp.tool()
+def clevertap_user_profile_and_events(identity: str) -> dict[str, Any]:
+    """Fetch one CleverTap user by identity: profile attributes (profileData) and event summaries (events).
+
+    Use the returned JSON to summarize engagement, notable events, recency (e.g. first_seen / last_seen),
+    and relevant profile fields for the user.
+    """
+    return get_user_profile_by_identity(identity)
 
 
 # Add a dynamic greeting resource
