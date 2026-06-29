@@ -1,0 +1,1 @@
+uv run --with mcp main.py

@@ -21,9 +21,7 @@ class MultiplyConfig:
 
 _CONFIG = MultiplyConfig(
     base_url="https://dev.letsmultiply.co",
-    bearer_token=(
-        "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI5OTk5MTEyNDIyIiwiY3JlZGVudGlhbHMiOiJNVEl6TkE9PSIsImNoYW5uZWwiOiJDT05UUkFDVE9SX0FQUCIsInVzZXJSb2xlIjoiQ09OVFJBQ1RPUiIsImV4cCI6MTc4MzUzNTQwMCwidXNlcklkIjo0NTksImFwcFVzZXJMb2dpbklkIjo0MjR9.ESz9hz_uT05nTD_K1jrJp25UxIjO_fpXvC1SXeiwky0"
-    ),
+    bearer_token=("ADD_YOUR_BEARER_TOKEN_HERE"),
     org_id=1340,
     user_id=459,
     user_name="9999112422",
